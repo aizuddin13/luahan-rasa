@@ -52,6 +52,7 @@
 .filters input{flex:1 1 220px}
 .login{max-width:400px;margin:8vh auto 0;display:grid;gap:12px}
 .login input{width:100%}
+.ok{color:var(--good);font-size:14px;margin:0;text-align:center}
 .err{color:var(--critical);font-size:14px;min-height:20px;margin:0}
 .privacy{font-size:13px;color:var(--text-muted);margin-top:18px}
 @media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
@@ -68,6 +69,8 @@
     <input type="password" id="pass" placeholder="Kata laluan" autocomplete="current-password" required>
     <p class="err" id="loginErr"></p>
     <button class="btn btn-primary btn-block" type="submit">Log masuk</button>
+    <button class="sbtn" type="button" id="lupa" style="justify-self:center;border:0">Lupa kata laluan?</button>
+    <p class="ok" id="lupaMsg" hidden></p>
   </form>
 
   <div id="app" hidden>
@@ -171,6 +174,12 @@ auth.onAuthStateChanged(u=>{
 $('#loginBox').addEventListener('submit',e=>{e.preventDefault();$('#loginErr').textContent='';
   auth.signInWithEmailAndPassword($('#email').value.trim(),$('#pass').value).catch(e=>{const c=e.code||'';$('#loginErr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Emel atau kata laluan salah.':/too-many-requests/.test(c)?'Terlalu banyak cubaan. Cuba lagi selepas beberapa minit.':/network/.test(c)?'Tiada sambungan internet.':'Log masuk gagal ('+c+').'})});
 $('#logout').addEventListener('click',()=>auth.signOut());
+$('#lupa').addEventListener('click',async()=>{
+  const em=$('#email').value.trim(),m=$('#lupaMsg');$('#loginErr').textContent='';m.hidden=true;
+  if(!/^\S+@\S+\.\S+$/.test(em)){$('#loginErr').textContent='Isi emel kamu dulu, kemudian tekan "Lupa kata laluan?".';$('#email').focus();return}
+  try{auth.languageCode='ms';await auth.sendPasswordResetEmail(em);m.textContent='Jika emel ini berdaftar, pautan tetapan semula kata laluan telah dihantar ke '+em+'. Semak juga folder Spam/Junk.';m.hidden=false}
+  catch(e){$('#loginErr').textContent=/too-many-requests/.test(e.code||'')?'Terlalu banyak cubaan. Cuba lagi selepas beberapa minit.':'Gagal menghantar emel ('+(e.code||'')+').'}
+});
 $('#range').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;days=+b.dataset.d;
   document.querySelectorAll('#range .nav-chip').forEach(x=>x.classList.toggle('active',x===b));shown=30;render()});
 $('#q').addEventListener('input',()=>{shown=30;renderList()});
