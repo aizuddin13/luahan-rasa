@@ -12,7 +12,7 @@ Ruang untuk pelajar meluahkan emosi dengan menulis, dan dashboard untuk guru/kau
 1. **Log masuk guru:** Firebase Console → Build → **Authentication** → Get started → Sign-in method → **Email/Password** → Enable.
 2. **Akaun guru:** tab **Users** → Add user → emel & kata laluan guru/kaunselor yang dibenarkan.
 3. **Tutup pendaftaran awam:** Authentication → Settings → User actions → **nyahtanda "Enable create (sign-up)"**.
-4. **Rules:** Realtime Database → Rules → tampal isi `database.rules.json`, gantikan `GANTI_EMEL_GURU_1` / `GANTI_EMEL_GURU_2` dengan emel guru → **Publish**.
+4. **Rules:** Realtime Database → Rules → tampal isi `database.rules.json`, emel guru yang dibenarkan sudah dimasukkan (tambah/buang ikut keperluan) → **Publish**.
    - Rules ini juga mengekalkan laluan `libatUrus` untuk dashboard sesi libat urus (pangkalan data yang sama). Jangan buang bahagian itu selagi dashboard tersebut masih digunakan.
    - Pelajar hanya boleh **menghantar** luahan; tak boleh membaca atau memadam. Hanya emel guru yang disenaraikan boleh membaca, menanda "sudah disemak" dan memadam.
 

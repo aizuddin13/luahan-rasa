@@ -5,10 +5,10 @@
       ".write": true
     },
     "ruangLuah": {
-      ".read": "auth != null && (auth.token.email == 'GANTI_EMEL_GURU_1' || auth.token.email == 'GANTI_EMEL_GURU_2')",
+      ".read": "auth != null && (auth.token.email == 'aizuddin.khasim@mara.gov.my' || auth.token.email == 'shahid.ahmad@mara.gov.my')",
       "luahan": {
         "$id": {
-          ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'GANTI_EMEL_GURU_1' || auth.token.email == 'GANTI_EMEL_GURU_2'))",
+          ".write": "(!data.exists() && newData.exists()) || (auth != null && (auth.token.email == 'aizuddin.khasim@mara.gov.my' || auth.token.email == 'shahid.ahmad@mara.gov.my'))",
           ".validate": "newData.hasChildren(['emosi', 'teks', 'cara', 'masa'])",
           "emosi": { ".validate": "newData.isString() && newData.val().matches(/^(gembira|tenang|penat|risau|sedih|marah|keliru)$/)" },
           "teks": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
