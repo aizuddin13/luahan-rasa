@@ -169,7 +169,7 @@ auth.onAuthStateChanged(u=>{
   }
 });
 $('#loginBox').addEventListener('submit',e=>{e.preventDefault();$('#loginErr').textContent='';
-  auth.signInWithEmailAndPassword($('#email').value.trim(),$('#pass').value).catch(()=>{$('#loginErr').textContent='Emel atau kata laluan salah.'})});
+  auth.signInWithEmailAndPassword($('#email').value.trim(),$('#pass').value).catch(e=>{const c=e.code||'';$('#loginErr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Emel atau kata laluan salah.':/too-many-requests/.test(c)?'Terlalu banyak cubaan. Cuba lagi selepas beberapa minit.':/network/.test(c)?'Tiada sambungan internet.':'Log masuk gagal ('+c+').'})});
 $('#logout').addEventListener('click',()=>auth.signOut());
 $('#range').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;days=+b.dataset.d;
   document.querySelectorAll('#range .nav-chip').forEach(x=>x.classList.toggle('active',x===b));shown=30;render()});

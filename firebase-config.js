@@ -1,6 +1,6 @@
 // Konfigurasi Firebase — projek: libat-urus-mrsm
 const firebaseConfig = {
-  apiKey: "AIzaSyAPW_ALoi0lXCkqdV5MWCj5rTG4sAJNyDE",
+  apiKey: "AIzaSyAPW_Aloi0lXckqdV5MWCj5rTG4sAJNyDE",
   authDomain: "libat-urus-mrsm.firebaseapp.com",
   databaseURL: "https://libat-urus-mrsm-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "libat-urus-mrsm",
